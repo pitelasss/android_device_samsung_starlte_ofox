@@ -1,18 +1,19 @@
-# Crownlte (aka Note9) twrp device tree
+# OrangeFox R12 (fox_12.1) for the Galaxy S9 (G960F, starlte) - Exynos 9810
 
-## TWRP's Build
+OrangeFox recovery with zip64 support (flashes ROM zips larger than 4 GB).
 
-### Download :
+## Kernel
 
-Use [Limited manifest for building TWRP](https://github.com/minimal-manifest-twrp/platform_manifest_twrp_omni/tree/twrp-9.0)
+`prebuilt/Image` and `prebuilt/dtb.img`: DS-ACK V1.15 kernel for the G960F,
+permissive (recovery only; the ROM keeps its own kernel).
 
-Maybe revert [this patch](https://github.com/3arthur6/android_kernel_samsung_starlte/commit/980c79eb1fb30813b0e0b4e9fe4062c529f2b877) if you don't use a recent kernel crosscompiler
+## Build
 
-Clone this repo to device/samsung/starlte
+Run the "Build OrangeFox starlte" workflow in GitHub Actions. It syncs OrangeFox 12.1,
+builds `recoveryimage`, repacks it into the Samsung 9810 format with
+`ofox_repack.py` (DTBH in the dt slot + SEANDROIDENFORCE) and publishes to the
+`builds` branch:
 
-### Build :
-
-```sh
-. build/envsetup.sh
-lunch omni_starlte-eng
-make recoveryimage
+- `OrangeFox-starlte.zip` - flash from any TWRP/OrangeFox; checks the model and the
+  image before and after flashing.
+- `OrangeFox-starlte.tar` - Odin (AP).
